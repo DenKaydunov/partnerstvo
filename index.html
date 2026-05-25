@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Договор о стратегическом партнёрстве</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background: #1a1a1a;
+      color: #e8e2d8;
+      padding: 40px 20px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #242424;
+      padding: 60px 70px;
+      border-radius: 4px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #e8e2d8;
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 13px;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      margin-bottom: 14px;
+    }
+
+    .parties {
+      display: flex;
+      gap: 40px;
+    }
+
+    .party {
+      flex: 1;
+      background: #2e2e2e;
+      border-radius: 4px;
+      padding: 18px 22px;
+      text-align: center;
+    }
+
+    .party .role {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .party .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    ol {
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: #2e2e2e;
+      border-left: 3px solid #e8e2d8;
+      padding: 16px 22px;
+      border-radius: 0 4px 4px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .tasks-grid {
+      display: flex;
+      gap: 16px;
+    }
+
+    .task-card {
+      flex: 1;
+      border: 1px solid #3a3a3a;
+      border-radius: 4px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    .task-card .task-num {
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .task-card .task-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #3a3a3a;
+      margin: 32px 0;
+    }
+
+    .sanction-box {
+      border: 2px solid #e8e2d8;
+      border-radius: 4px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .sanction-box .sanction-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .sanction-box .sanction-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #999;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .sign-section {
+      margin-top: 40px;
+      border-top: 1px solid #3a3a3a;
+      padding-top: 32px;
+    }
+
+    .sign-row {
+      display: flex;
+      gap: 40px;
+    }
+
+    .sign-block {
+      flex: 1;
+    }
+
+    .sign-block .sign-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      margin-bottom: 36px;
+    }
+
+    .sign-line {
+      border-bottom: 1px solid #e8e2d8;
+      margin-bottom: 6px;
+    }
+
+    .sign-area {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .sign-btn {
+      background: transparent;
+      border: 1px solid #e8e2d8;
+      color: #e8e2d8;
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .sign-btn:hover {
+      background: #e8e2d8;
+      color: #242424;
+    }
+
+    .signed-mark {
+      display: none;
+    }
+
+    .signed-mark.visible {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .check-icon {
+      font-size: 28px;
+      color: #6fcf97;
+      line-height: 1;
+    }
+
+    .signed-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: #6fcf97;
+    }
+
+    .signed-date {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .sign-label {
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    .date-row {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .date-row span {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #e8e2d8;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Заголовок -->
+    <div class="header">
+      <div class="subtitle">Личное соглашение</div>
+      <h1>Договор о стратегическом партнёрстве</h1>
+    </div>
+
+    <!-- Стороны -->
+    <div class="section">
+      <div class="section-title">Стороны договора</div>
+      <div class="parties">
+        <div class="party">
+          <div class="role">Партнёр 1</div>
+          <div class="name">Денис Кайдунов</div>
+        </div>
+        <div class="party">
+          <div class="role">Партнёр 2</div>
+          <div class="name">Валерия Феськова</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Цель -->
+    <div class="section">
+      <div class="section-title">Цель сотрудничества</div>
+      <div class="highlight-box">
+        Выполнять задания каждый день в течение <strong>10 дней</strong>. Если хотя бы одно задание не выполнено в течение текущего дня, участник обязуется выполнить санкционные обязательства на следующий день.
+      </div>
+    </div>
+
+    <!-- Обязательства -->
+    <div class="section">
+      <div class="section-title">Обязательства сторон</div>
+      <ol>
+        <li>Считать себя стратегическими партнёрами на весь срок действия договора.</li>
+        <li>Всячески помогать, контролировать и мотивировать друг друга для максимально эффективного достижения цели.</li>
+        <li>Выполнять все задания в полном объёме.</li>
+        <li>Давать друг другу честную обратную связь.</li>
+        <li>Санкции могут быть перенесены в случае физического недомогания и должны быть выполнены в срок, равный количеству пропущенных из-за болезни дней.</li>
+      </ol>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Задания -->
+    <div class="section">
+      <div class="section-title">Ежедневные задания</div>
+      <div class="tasks-grid">
+        <div class="task-card">
+          <div class="task-num">Задание 1</div>
+          <div class="task-text">Ложиться спать до 00:00</div>
+        </div>
+        <div class="task-card">
+          <div class="task-num">Задание 2</div>
+          <div class="task-text">Читать бумажную книгу минимум 20 минут в день</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Контроль -->
+    <div class="section">
+      <div class="section-title">Как контролируем</div>
+      <div class="highlight-box">
+        Фото или видеоотчёт о выполнении каждого задания.
+      </div>
+    </div>
+
+    <!-- Санкции -->
+    <div class="section">
+      <div class="section-title">Санкции за нарушение</div>
+      <div class="sanction-box">
+        <div class="sanction-label">За каждое невыполненное задание</div>
+        <div class="sanction-text">100 приседаний</div>
+      </div>
+    </div>
+
+    <!-- Подписи -->
+    <div class="sign-section">
+      <div class="sign-row">
+        <div class="sign-block">
+          <div class="sign-name">Денис Кайдунов</div>
+          <div class="sign-area" id="sign1">
+            <button class="sign-btn" onclick="sign('sign1', 'Denis Kaydunov')">Подписать</button>
+            <div class="signed-mark" id="sign1-mark"></div>
+          </div>
+          <div class="sign-label">Подпись</div>
+        </div>
+        <div class="sign-block">
+          <div class="sign-name">Валерия Феськова</div>
+          <div class="sign-area" id="sign2">
+            <button class="sign-btn" onclick="sign('sign2', 'Valeria Feskova')">Подписать</button>
+            <div class="signed-mark" id="sign2-mark"></div>
+          </div>
+          <div class="sign-label">Подпись</div>
+        </div>
+      </div>
+      <div class="date-row">Дата начала: <span>25 июня 2026 г.</span> &nbsp;&nbsp;·&nbsp;&nbsp; Дата окончания: <span>4 июля 2026 г.</span></div>
+    </div>
+
+  <script>
+    function sign(id, name) {
+      const area = document.getElementById(id);
+      const mark = document.getElementById(id + '-mark');
+      const btn = area.querySelector('.sign-btn');
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      btn.style.display = 'none';
+      mark.innerHTML = `<div class="check-icon">✓</div><div class="signed-text">Подписано</div><div class="signed-date">${dateStr}, ${timeStr}</div>`;
+      mark.classList.add('visible');
+    }
+  </script>
+
+  </div>
+</body>
+</html>
