@@ -375,17 +375,48 @@
       <div class="date-row">Дата начала: <span>25 июня 2026 г.</span> &nbsp;&nbsp;·&nbsp;&nbsp; Дата окончания: <span>4 июля 2026 г.</span></div>
     </div>
 
-  <script>
-    function sign(id, name) {
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9df8Q49rtpOwd2Xg_C-ktrsS9MF8ltY4",
+      authDomain: "partner-23578.firebaseapp.com",
+      databaseURL: "https://partner-23578-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "partner-23578",
+      storageBucket: "partner-23578.firebasestorage.app",
+      messagingSenderId: "1051418700215",
+      appId: "1:1051418700215:web:ea3aaf29deedd150722032"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    function showSigned(id, dateStr, timeStr) {
       const area = document.getElementById(id);
       const mark = document.getElementById(id + '-mark');
       const btn = area.querySelector('.sign-btn');
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-      const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       btn.style.display = 'none';
       mark.innerHTML = `<div class="check-icon">✓</div><div class="signed-text">Подписано</div><div class="signed-date">${dateStr}, ${timeStr}</div>`;
       mark.classList.add('visible');
+    }
+
+    // Слушаем изменения в базе — обновляем у обоих в реальном времени
+    onValue(ref(db, 'signatures/sign1'), (snapshot) => {
+      const data = snapshot.val();
+      if (data) showSigned('sign1', data.date, data.time);
+    });
+
+    onValue(ref(db, 'signatures/sign2'), (snapshot) => {
+      const data = snapshot.val();
+      if (data) showSigned('sign2', data.date, data.time);
+    });
+
+    window.sign = function(id) {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+      const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      set(ref(db, 'signatures/' + id), { date: dateStr, time: timeStr });
     }
   </script>
 
